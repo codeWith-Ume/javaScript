@@ -5,9 +5,14 @@ let tasks = [
 ];
 
 const taskList = document.getElementById("taskList");
+const taskInput = document.getElementById("taskInput");
+const addButton = document.getElementById("addTask");
 
 tasks.forEach((task) => {
     const newList = document.createElement("li");
     newList.textContent = `${task.title} - ${task.completed ? "Completed" : "Pending"}`;
     taskList.appendChild(newList);
+});
+addButton.addEventListener("click", function() {
+    console.log(taskInput.value);
 });
