@@ -1,4 +1,4 @@
-let tasks = [
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [
     { title: "Learn JS", completed: false },
     { title: "Practise CSS", completed: true },
     { title: "Learn Python", completed: false }
@@ -13,6 +13,21 @@ tasks.forEach((task) => {
     newList.textContent = `${task.title} - ${task.completed ? "Completed" : "Pending"}`;
     taskList.appendChild(newList);
 });
+
 addButton.addEventListener("click", function() {
-    console.log(taskInput.value);
+
+    let newTask = {
+        title: taskInput.value,
+        completed: false
+    };
+
+    tasks.push(newTask);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    const newList = document.createElement("li");
+    newList.textContent = newTask.title;
+
+    taskList.appendChild(newList);
+    taskInput.value = "";
 });
+
