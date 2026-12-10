@@ -35,3 +35,7 @@ tasks.forEach((task) => {
     newList.textContent = task.title;
     taskList.appendChild(newList);
 })
+
+//getting element through input
+const taskInput = document.getElementById("taskInput");
+console.log(taskInput.value);
