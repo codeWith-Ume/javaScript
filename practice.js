@@ -25,3 +25,13 @@ const IncompletedTask = tasks.filter((task) => {
     return task.completed === false
 });
 console.log(IncompletedTask);
+
+// select ul element
+const taskList = document.getElementById("taskList");
+
+//loop through each element
+tasks.forEach((task) => {
+    const newList = document.createElement("li");
+    newList.textContent = task.title;
+    taskList.appendChild(newList);
+})
