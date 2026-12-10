@@ -24,3 +24,17 @@ const pendingTask = tasks.filter((task) => {
     task.completed === false;
 });
 
+//Selecting ul element
+const taskList = document.getElementById("taskList");
+
+//loop through each element
+tasks.forEach((task) => {
+    //create an li element
+    const newList = document.createElement("li");
+
+    //add text content
+    newList.textContent = task.title;
+
+    //append
+    taskList = appendChild(newList);
+});
