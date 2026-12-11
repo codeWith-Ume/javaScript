@@ -10,6 +10,14 @@ const addButton = document.getElementById("addTask");
 
 tasks.forEach((task) => {
     const newList = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+    newList.appendChild(checkbox);
+    newList.appendChild(document.createTextNode(task.title));
+
+
     newList.textContent = `${task.title} - ${task.completed ? "Completed" : "Pending"}`;
     taskList.appendChild(newList);
 });
