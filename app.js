@@ -39,3 +39,24 @@ addButton.addEventListener("click", function() {
     taskInput.value = "";
 });
 
+let themeButton = document.getElementById("themeButton");
+
+let savedTheme = localStorage.getItem("theme");
+
+if (savedTheme == "dark") {
+    document.body.classList.add("dark");
+}
+
+themeButton.addEventListener("click", function(){
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    alert(event.key);
+});
